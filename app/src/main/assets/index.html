@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://tiles.openfreemap.org;"><title>落点</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body><div id="app">
+<header><div class="identity"><span class="brandmark"><i data-i="brand"></i></span><div><b>落点</b><small>PINPOINT</small></div></div>
+<div class="header-actions"><button id="state" aria-label="查看定位诊断"><em></em><span>模拟未开启</span></button><button class="icon circle" id="guide" aria-label="使用指南"><i data-i="help"></i></button></div></header>
+<main id="mapPage"><section class="mapbox"><div id="map" aria-label="地图，点按选点或拖动图钉"></div>
+<div class="compass" aria-label="正北向上"><b>N</b><i data-i="north"></i></div>
+<button id="manual" class="mapbtn"><i data-i="sliders"></i>输入坐标</button>
+<div class="maptools"><div><button id="plus" aria-label="放大"><i data-i="plus"></i></button><button id="minus" aria-label="缩小"><i data-i="minus"></i></button></div>
+<button class="center" id="recenter" aria-label="回到当前定位"><i data-i="target"></i></button></div>
+<button id="mapError" hidden>部分街道未加载 · 重试</button>
+<button id="credit">© OpenStreetMap · OpenFreeMap</button></section>
+<section class="point"><div class="grab"></div><div class="pointhead"><div><div class="eyebrow"><i data-i="target"></i><span id="pointType">目标位置</span></div><h1 id="pointName">正在获取当前位置…</h1></div><button id="bookmark" class="icon saveIcon" aria-label="收藏选点"><i data-i="bookmark"></i></button></div>
+<div class="coords"><div><label>纬度 <small>LAT</small></label><strong id="lat"></strong></div><div><label>经度 <small>LNG</small></label><strong id="lon"></strong></div></div>
+<div class="applyrow"><button id="apply" class="primary"><i data-i="send"></i><span>应用此位置</span></button><button id="stop" hidden>停止模拟</button></div></section></main>
+<section id="bookPage" hidden><div class="bookTop"><div class="eyebrow">地点管理</div><h1>地点簿<span id="count"></span></h1><p>点选地点即可回到地图，或直接切换定位。</p></div><div id="places"></div><button id="saveCurrent" class="secondary"><i data-i="plus"></i>收藏当前选点</button></section>
+<nav><button id="mapNav" class="selected"><i data-i="map"></i>地图选点</button><button id="bookNav"><i data-i="book"></i>地点簿</button></nav></div>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="dialogTitle" class="dialog"><div class="grab"></div><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="关闭"><i data-i="close"></i></button></div><div id="dialogBody"></div></section></div>
+<div id="toast" role="status" hidden></div><script src="vendor/leaflet.js"></script><script src="vendor/vector.js"></script><script src="data/tiles.js"></script><script src="map.js"></script><script src="ui.js"></script></body></html>
